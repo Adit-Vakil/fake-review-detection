@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+data/features/*.pkl
+data/features/bert_output/
+data/features/bert_model/
+data/features/*.parquet
+.DS_Store
+mlruns/
+*.tar
