@@ -24,7 +24,7 @@ with tab1:
                 with col1:
                     score = result['trust_score']
                     color = "green" if score >= 60 else "orange" if score >= 40 else "red"
-                    st.metric("Trust Score", f"{score}/100")
+                    st.metric("Trust Score", f"{round(score, 1)}/100")
                     if result['suspicious']:
                         st.error("SUSPICIOUS REVIEW")
                     else:

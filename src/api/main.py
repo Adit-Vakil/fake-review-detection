@@ -71,16 +71,20 @@ def predict_review(review: ReviewInput):
         flags.append("Sentiment doesn't match star rating")
     if features['first_person_count'] > 10:
         flags.append("Excessive first-person pronoun usage")
-    if features['superlative_count'] > 2:
+    if features['superlative_count'] >= 2:
         flags.append("Heavy use of extreme language")
     if features['review_length'] < 50:
         flags.append("Unusually short review")
-    if bert_prob > 0.7:
+    if features['exclamation_count'] > 3:
+        flags.append("Excessive exclamation marks")
+    if features['capital_ratio'] > 0.1:
+        flags.append("Excessive capitalization detected")
+    if bert_prob > 0.5:
         flags.append("BERT detected deceptive language patterns")
 
     return ReviewOutput(
         trust_score=trust,
-        suspicious=trust < 40,
+        suspicious=trust < 70,
         xgb_score=round((1 - xgb_prob) * 100, 1),
         bert_score=round((1 - bert_prob) * 100, 1),
         flags=flags,
